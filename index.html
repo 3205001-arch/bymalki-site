@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MALKI · סטודיו קריאייטיב</title>
+<meta name="claude:search" content="דף נחיתה של MALKI, סטודיו קריאייטיב לבעלי עסקים: מודעות, מיתוג, סרטונים ומערכות. תיק עבודות שנע לאט מימין לשמאל, המלצות לקוחות וסרטוני קלילה, דוגמה אינטראקטיבית למערכת לעסק, ניסוי שם העסק בפונטים שונים ויצירת קשר בוואטסאפ.">
+<style>
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(a/809fc8bf5b09bea0a3686b1ef6697c58.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(a/0179f6b338d438d96163e34a0e3790f5.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2011-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+/* VOICE: שנון, בטוח, חם. מדבר לבעל עסק בגובה העיניים.
+   IDEA: קיר של מסגרות אפורות שכולן אותו דבר, ואחת שמתפוצצת בצבע.
+   PICTURE: המסגרות מהמודעה של MALKI: נכנסות באפור ואז הצבע פורץ.
+   COLOUR and TYPE: לבן נקי, כחול לילה מהלוגו, צבעי הכתם (ורוד/טורקיז/כתום) רק כפיצוץ. Heebo.
+   LAYOUT: מובייל קודם. פתיחה, הבעיה, "מה העסק שלך צריך?", עבודות, ידייס, קלילה, איך זה עובד, סיום. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0f2a44,#eef3f9);--soft:light-dark(#5b6b7c,#a9b7c7);
+--panel:light-dark(#f4f6f9,#13233a);--line:light-dark(#e3e8ee,#22344d);
+--pink:#e2177e;--teal:#12b3c8;--orange:#ff8a1f;--navy:#0f2a44;--wa:#1faa59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:900}
+h2{font-size:clamp(30px,6vw,48px)}
+h3{font-size:22px;font-weight:800}
+p{margin:0}
+.band{padding:clamp(48px,8vw,96px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--soft);max-width:60ch}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{height:40px;width:auto;background:#fff;border-radius:8px;padding:2px 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:800 17px Heebo,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,.work:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wa{background:var(--pink);color:#fff;box-shadow:0 10px 28px -10px var(--pink)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.sm{min-height:44px;padding:8px 18px;font-size:15px}
+.wa svg{width:22px;height:22px;flex:none}
+
+/* hero */
+.hero{padding-top:clamp(28px,5vw,56px);text-align:center}
+.stage{position:relative;max-width:1100px;margin:0 auto clamp(24px,4vw,40px);border-radius:24px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 60px -36px #0007}
+.stage video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+@keyframes burst{0%{filter:grayscale(1) contrast(.8);transform:translateY(14%) scale(1.06)}
+ 45%{filter:grayscale(1) contrast(.8);transform:translateY(0) scale(1.02)}
+ 58%{filter:grayscale(0) saturate(1.5);transform:scale(1.07)}
+ 100%{filter:grayscale(0) saturate(1.1);transform:scale(1)}}
+.stage::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:20px;pointer-events:none}
+.hero h1{font-size:clamp(38px,8.5vw,72px);animation:up .9s 2.6s both}
+.hero .lead{margin:18px auto 28px;animation:up .9s 3s both}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:up .9s 3.3s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* problem */
+.same{background:var(--navy);color:#eef3f9}
+.same .lead{color:#b9c7d6}
+.grey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:32px 0}
+.grey span{aspect-ratio:3/4;border-radius:6px;background:#2a4058;border:3px solid #3a526c}
+.grey span:nth-child(5){background:linear-gradient(135deg,var(--teal),var(--pink) 55%,var(--orange));border-color:#fff;transform:rotate(-4deg) scale(1.12);box-shadow:0 14px 30px -8px #000}
+.same h2 b{font-weight:900}
+
+/* needs */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.chip{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Heebo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.answer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--panel);border-radius:24px;padding:clamp(20px,4vw,40px)}
+.answer img{border-radius:14px;width:100%;max-height:460px;object-fit:cover;object-position:top;box-shadow:0 18px 40px -20px #0006}
+.answer h3{font-size:clamp(24px,4vw,34px);margin-bottom:12px}
+.answer ul{margin:14px 0 22px;padding:0 20px 0 0;color:var(--soft)}
+.answer li{margin-bottom:6px}
+
+/* works */
+.works{display:flex;gap:18px;align-items:flex-start;margin:32px calc(50% - 50vw) 0;padding:4px 0 12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.works::-webkit-scrollbar{display:none}
+.tall .work .pair img{height:clamp(380px,44vw,450px)}
+.tall{margin-top:26px}
+#kgrid .work{background:var(--panel)}
+.play{position:relative}.play::after{content:"";position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:#fffffff0 conic-gradient(from 0deg,#0000 0 0);box-shadow:0 8px 24px #0007}
+.play::before{content:"";position:absolute;inset:0;margin:auto;z-index:1;width:0;height:0;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #e2177e;transform:translateX(3px)}
+.lb video{display:block;margin:auto;max-width:100%;max-height:78vh;border-radius:14px;background:#000}
+.wnav{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.wnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 22px/1 Heebo,Arial,sans-serif;cursor:pointer}
+.wnav button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.work{flex:none;display:block;width:min-content;direction:rtl;padding:0;border:0;background:var(--bg);border-radius:16px;overflow:hidden;text-align:right;cursor:zoom-in;color:var(--ink);font:inherit}
+.pair{display:flex;gap:4px}.pair img{flex:1 1 0;width:0}
+.work .pair img{flex:none;width:auto;max-width:none;height:clamp(300px,42vw,400px)}
+.work span{display:block;padding:12px 16px 14px;font-size:15px;line-height:1.45}
+.work b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+
+/* yiddis */
+.yid{background:var(--panel)}
+.yidgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(16px,3vw,32px);margin-top:28px;align-items:center}
+.yidgrid>img{width:100%;border-radius:18px;box-shadow:0 24px 50px -28px #000a}
+.phonef{background:#111;border-radius:34px;padding:10px;box-shadow:0 24px 50px -24px #000b;max-width:280px;margin:auto}
+.phonef video{width:100%;border-radius:26px;display:block;background:#000}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tags span{border:1px solid var(--line);color:var(--ink);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px}
+.gold{background:#c9a55c;color:#120d08}
+
+/* kalila */
+.kal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.plate{aspect-ratio:1;border-radius:50%;background:#fbf3ee;border:10px solid #fde0ea;overflow:hidden;place-items:end center;display:grid;place-items:center;max-width:380px;margin:auto;width:100%;box-shadow:0 30px 60px -30px #ff8a1f}
+.plate img{width:72%;border-radius:0 0 40% 40%;margin-top:8%}
+.plate b{font-size:clamp(40px,9vw,72px);font-weight:900;color:var(--navy);transform:rotate(-6deg)}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:center}
+.story ol{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--line)}
+.story li{position:relative;padding:0 24px 22px 0}
+.story li::before{content:"";position:absolute;right:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--pink);border:3px solid var(--bg)}
+.story li:nth-child(2)::before{background:var(--teal)}.story li:nth-child(3)::before{background:var(--orange)}.story li:nth-child(4)::before{background:var(--navy)}
+.story li p{color:var(--soft);margin-top:4px}
+.story img{border-radius:16px;box-shadow:0 24px 50px -28px #000a}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.step{background:var(--panel);border-radius:20px;padding:26px}
+.step i{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:16px;font-style:normal}
+.step:nth-child(1) i{background:var(--teal)}.step:nth-child(2) i{background:var(--pink)}.step:nth-child(3) i{background:var(--orange)}
+.step p{color:var(--soft);margin-top:8px}
+
+/* end */
+.end{text-align:center;background:linear-gradient(160deg,var(--navy),#16395c);color:#fff}
+.end .lead{color:#c7d4e2;margin:16px auto 28px}
+.phone{margin-top:22px;color:#c7d4e2;font-size:16px}
+.phone a{color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+footer{padding:22px;text-align:center;font-size:14px;color:var(--soft)}
+.float{position:fixed;left:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center}
+.float svg{width:30px;height:30px}
+
+
+/* logos */
+.logos{padding:28px max(5vw,18px);border-bottom:1px solid var(--line);text-align:center}
+.logos p{font-size:15px;color:var(--soft);margin-bottom:14px}
+.lgrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.lgrow img{height:52px;width:auto;border-radius:10px;box-shadow:0 4px 14px -8px #0005}
+/* before/after */
+.ba{position:relative;max-width:440px;margin:28px auto 0;aspect-ratio:720/1018;border-radius:18px;overflow:hidden;container-type:inline-size;box-shadow:0 24px 50px -24px #000a;touch-action:pan-y}
+.ba>img{width:100%;height:100%;object-fit:cover}
+.bef{position:absolute;inset:0;background:linear-gradient(#f1efeb,#dedad3);color:#555;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9cqw 7cqw;gap:3cqw;font-family:Arial,sans-serif;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.bef small{letter-spacing:.3em;font-size:3.4cqw}
+.bef svg{width:62cqw;height:auto;margin:3cqw 0}
+.bef b{font-size:8cqw;color:#333;line-height:1.15}
+.bef span{font-size:4.6cqw}
+.bef i{font-style:normal;background:#4a6fa5;color:#fff;padding:2.5cqw 6cqw;border-radius:2cqw;font-size:4.4cqw;margin-top:auto}
+.line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.line::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 14px #0006}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:12px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none}
+.tag.l{left:12px;background:#0009;color:#fff}.tag.r{right:12px;background:var(--pink);color:#fff}
+.note{font-size:13px;color:#b9c7d6;text-align:center;margin-top:10px}
+/* idea generator */
+.gen{background:linear-gradient(150deg,#fff3e6,#ffe3f1);color:var(--navy)}
+:root[data-theme=dark] .gen{background:linear-gradient(150deg,#2a1d14,#2c1426);color:#fff}
+.idea{background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 50px -30px #e2177e88;max-width:760px}
+.idea h4{margin:0 0 4px;font-size:14px;color:var(--pink)}
+.idea .hl{font-size:clamp(24px,4.5vw,34px);font-weight:900;line-height:1.15;margin:6px 0 18px}
+.idea p{color:var(--soft);margin-bottom:18px}
+
+/* reviews */
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:800 16px Heebo;font-style:normal;border:2px solid #fff}
+.revs{background:#efe7dd;background-image:radial-gradient(#e2d7c9 1px,transparent 1px);background-size:18px 18px;color:#111}
+:root[data-theme=dark] .revs{background-color:#0d1418;background-image:radial-gradient(#1c262c 1px,transparent 1px);color:#e9edef}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+.rev{display:flex;gap:10px;align-items:flex-end}
+.rev img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:#fff;padding:4px;flex:none;border:2px solid #fff}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px 8px;box-shadow:0 1px 2px #0002;font-size:16px;line-height:1.5}
+:root[data-theme=dark] .bub{background:#202c33}
+.bub b{display:block;color:#c4405a;font-size:14px;margin-bottom:2px}
+.bub small{display:block;text-align:left;color:#8696a0;font-size:12px;margin-top:4px}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;place-items:center;padding:16px;overflow:auto}
+.lb.on{display:grid}
+.lbin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1000px;background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;align-items:start}
+.lb img{width:100%;border-radius:10px}
+#lbt h4{margin:16px 0 4px;font-size:15px;color:var(--pink)}
+#lbt p{color:var(--soft)}
+.work em{display:block;font-style:normal;font-weight:700;color:var(--pink);margin-top:6px;font-size:14px}
+@media(max-width:760px){.lbin{grid-template-columns:minmax(0,1fr)}.lb{place-items:start center}}
+.lb button{position:fixed;top:12px;left:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font:800 22px Heebo;cursor:pointer;z-index:2}
+
+@media(max-width:760px){
+ .stage{aspect-ratio:4/5;border-radius:18px}
+ .answer,.kal,.yidgrid{grid-template-columns:minmax(0,1fr)}
+ .answer img{max-height:340px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .grey{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grey span:nth-child(n+7){display:none}
+ .top .btn span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kvh{margin-top:clamp(40px,6vw,64px);text-align:center;font-size:clamp(24px,4vw,32px)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,32px)}
+.ask>div{border-radius:24px;padding:clamp(20px,3vw,32px);min-height:330px}
+.ask h3{font-size:18px;margin-bottom:18px}
+.was{background:light-dark(#e6e9ee,#1b2c45)}
+.was p{width:fit-content;max-width:88%;padding:12px 16px;margin:0 0 12px;background:#fff8d6;color:#3a3420;box-shadow:0 8px 16px -10px #0007;font-size:16px;line-height:1.4}
+.was p:nth-of-type(odd){transform:rotate(-1.6deg)}.was p:nth-of-type(even){transform:rotate(1.3deg);margin-inline-start:auto;background:#fff}
+.now{background:#0f2a44;color:#fff}
+.now strong{display:block;font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:900;margin-bottom:16px}
+.now ul{list-style:none;margin:0;padding:0}
+.now li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff2e;font-size:16px}
+.now li b{white-space:nowrap}
+.mini{font-size:14px;color:var(--soft);margin:14px 0 22px}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0 28px}
+.gain b{display:block;font-size:19px;line-height:1.3}.gain span{color:var(--soft);font-size:16px}
+.try{display:block;font-weight:700;margin:26px 0 8px}
+#fin{width:100%;max-width:460px;height:56px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:500 19px Heebo,Arial,sans-serif;padding:0 18px}
+#fin:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:24px 0 28px;background:var(--line);border-block:2px solid var(--line)}
+.fwall div{background:var(--bg);height:128px;display:flex;align-items:center;justify-content:center;padding:8px 14px;overflow:hidden;white-space:nowrap}
+.fwall span{line-height:1.25;flex:none}
+@font-face{font-family:'Karantina';font-weight:100 900;font-display:swap;src:url(a/6a4c62f621aaeb4642969f63e70b65cb.woff2) format('woff2')}
+@font-face{font-family:'Gveret Levin';font-weight:100 900;font-display:swap;src:url(a/74973d76a1e45e951925951d741f6073.woff2) format('woff2')}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:100 900;font-display:swap;src:url(a/0447d13b36a548e34f9d2f196dde0fd6.woff2) format('woff2')}
+@font-face{font-family:'Rubik Bubbles';font-weight:100 900;font-display:swap;src:url(a/7b1d2a568a7fe509b4fd1a8e4253c58d.woff2) format('woff2')}
+@font-face{font-family:'Suez One';font-weight:100 900;font-display:swap;src:url(a/e3de42e9cf605b5a8c7e74ef8538fdf1.woff2) format('woff2')}
+@font-face{font-family:'Amatic SC';font-weight:100 900;font-display:swap;src:url(a/09261bbfde7e88f78903647e544ee7f2.woff2) format('woff2')}
+@font-face{font-family:'Rubik Maze';font-weight:100 900;font-display:swap;src:url(a/7ceed339b4de3513495571160227b297.woff2) format('woff2')}
+@font-face{font-family:'Secular One';font-weight:100 900;font-display:swap;src:url(a/a9e13dd1dd9609217ff84b2b706ab43c.woff2) format('woff2')}
+
+@media(max-width:760px){.ask,.gain{grid-template-columns:minmax(0,1fr)}.ask>div{min-height:0}.fwall{grid-template-columns:repeat(2,minmax(0,1fr))}.fwall div{height:104px}}
+/* המסך מהלוגו */
+.tab{margin:clamp(56px,8vw,96px) auto 0;max-width:940px;text-align:center}
+.dev{position:relative;border:clamp(7px,1vw,11px) solid #0f2a44;border-top-width:clamp(24px,3vw,34px);border-radius:clamp(20px,2.6vw,30px);background:#fff}
+.dots{position:absolute;top:calc(-1*clamp(24px,3vw,34px));right:10px;height:clamp(24px,3vw,34px);display:flex;gap:5px;align-items:center;z-index:2}
+.dots s{width:7px;height:7px;border-radius:50%;background:#fff}
+.ink{position:absolute;left:-7%;top:-34%;width:114%;height:162%;pointer-events:none}
+.run{position:relative;direction:ltr;overflow:hidden;padding:clamp(18px,2.6vw,30px) 0;border-radius:8px}
+.track{display:flex;width:max-content;animation:run 40s linear infinite}
+.track button{flex:none;margin:0 clamp(5px,.8vw,8px);padding:0;border:3px solid #fff;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 8px 18px -8px #0f2a44aa}
+.track img{display:block;width:auto;max-width:none;height:clamp(118px,17vw,180px)}
+.track button:focus-visible{outline:3px solid #0f2a44;outline-offset:2px}
+.run:hover .track,.run:active .track,.run:focus-within .track{animation-play-state:paused}
+.tab p{margin-top:clamp(34px,5vw,56px);font-size:15px;color:var(--soft)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.run{overflow-x:auto}}
+#needs .answer{grid-template-columns:minmax(0,1fr)}#needs .answer img{display:none}
+/* המעבר בין חלק לחלק: שפה לא ישרה עם משיכת מכחול, שמשנה צורה תוך כדי גלילה */
+.edge{position:relative;height:0;z-index:1;pointer-events:none}
+.edge svg{position:absolute;left:0;bottom:-2px;width:100%;height:var(--eh);display:block;overflow:visible}
+:root{--eh:clamp(84px,13vw,170px)}
+section.band.over{padding-bottom:calc(clamp(40px,6vw,72px) + var(--eh))}
+section.band.end{background:linear-gradient(180deg,var(--navy),#16395c)}
+/* העבודות בקטן, בתוך מסכים */
+.dev{--bg:#fff;--ink:#0f2a44;--line:#dfe5ec;--soft:#5b6b7c}
+.dev .run{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.dev .run::-webkit-scrollbar{display:none}
+.dev .track{animation:none}
+.track button{font:inherit;color:inherit}
+.track .im{position:relative;display:flex;gap:2px}
+.track .vid::after{content:"";position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0007}
+.track .vid::before{content:"";position:absolute;inset:0;margin:auto;z-index:1;width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--pink);transform:translateX(2px)}
+.tab.paint{margin-bottom:clamp(30px,5vw,60px)}
+/* ידייס: אותו מסך, בשחור וזהב */
+.tab.gold-dev{background:none;margin-top:clamp(30px,4vw,48px)}
+.gold-dev .dev{background:#14100b;border-color:#14100b;box-shadow:0 0 0 2px #c9a55c,0 26px 50px -30px #000}
+.gold-dev .run{border-block:1px solid #c9a55c66;border-radius:0}
+.gold-dev .dots s{background:#c9a55c}
+.gold-dev .track button{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.gold-dev .track img{border-radius:6px}
+.gold-dev .track small{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:#e5cf9f;direction:rtl;text-align:center;width:0;min-width:100%}
+.yid .tags{display:none}
+/* מערכות: המסך עונה, והפתק מבולבל */
+#systems .sysd{position:relative;max-width:640px;margin:clamp(44px,5vw,60px) auto clamp(72px,9vw,96px)}
+#systems .sysd .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:16px 16px 4px;gap:8px}
+#systems .sysd .chips::-webkit-scrollbar{display:none}
+#systems .sysd .chip{flex:none;min-height:44px;padding:8px 16px;font-size:15px}
+#systems .ask{display:block}
+#systems .ask>div{min-height:0}
+#systems .now{background:none;color:var(--ink);padding:18px 20px 46px}
+#systems .ask h3{display:none}
+#systems .now strong{font-size:clamp(27px,5vw,38px);margin-bottom:12px}
+#systems .now li{border-color:var(--line);padding:9px 0}
+#systems .was{position:absolute;z-index:3;background:none;padding:0;left:-6px;bottom:-46px;width:min(230px,62%)}
+#systems .was p{max-width:none;width:auto;margin:0;transform:rotate(-4deg);background:#fff3b0;color:#3a3420;padding:12px 16px 14px;font-size:16px}
+#systems .was p::before{content:"בלי מערכת:";display:block;font-size:13px;font-weight:700;opacity:.65}
+#systems .was p:nth-of-type(n+2){display:none}
+@media(max-width:760px){#systems .gain{gap:8px;margin:0 0 24px}#systems .gain span{display:none}#systems .gain b{font-size:17px}}
+/* קלילה והפונטים בתוך טלפון */
+.ph{--bg:#fff;--ink:#0f2a44;--line:#dfe5ec;--soft:#5b6b7c;position:relative;width:min(270px,76vw);margin:0 auto;border:10px solid #0f2a44;border-radius:40px;background:#fff;color:var(--ink);box-shadow:0 34px 60px -34px #0f2a44cc;transform:rotate(var(--r,0deg))}
+.ph::before{content:"";position:absolute;z-index:3;top:9px;left:50%;width:74px;height:18px;margin-left:-37px;border-radius:99px;background:#0f2a44;pointer-events:none}
+.phw{position:relative;padding:10px 0 34px}
+.ph.kph{--r:3deg;border-color:#f7a8c6}.ph.kph::before{background:#f7a8c6}
+.kscr{display:flex;direction:ltr;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:30px;aspect-ratio:9/17}
+.kscr::-webkit-scrollbar{display:none}
+.kscr button{position:relative;flex:0 0 100%;scroll-snap-align:start;padding:0;border:0;background:#fbf3ee;cursor:pointer;font:inherit;overflow:hidden}
+.kscr img{width:100%;height:100%;object-fit:cover;display:block}
+.kscr b{position:absolute;inset:auto 0 0;padding:54px 16px 22px;color:#fff;font-size:18px;line-height:1.3;font-weight:800;direction:rtl;text-align:center;background:linear-gradient(#0000,#000b)}
+.kscr i{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 6px 20px #0006}
+.kscr i::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--pink);transform:translateX(3px)}
+.kscr button:focus-visible{outline:4px solid var(--teal);outline-offset:-6px}
+.kdots{display:flex;direction:ltr;justify-content:center;gap:8px;margin-top:26px}
+.kdots s{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}.kdots s.on{width:24px;background:var(--pink)}
+.phw .plate{position:absolute;z-index:4;width:104px;right:calc(50% - min(135px,38vw) - 44px);top:26px;margin:0;border-width:5px;transform:rotate(8deg)}
+.ph.fph{--r:-3deg;width:min(310px,84vw)}
+.fph .in{padding:42px 14px 18px;border-radius:30px}
+.fph .try{margin:0 0 8px;font-size:15px;text-align:center}
+.fph #fin{height:48px;text-align:center;border-radius:12px}
+.fph .fwall{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 0}
+.fph .fwall div{height:82px}.fph .fwall span{flex:none}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.fgrid .btn{margin-top:26px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr);gap:30px}.fgrid .go{justify-self:center}.phw{order:2}}
+/* מי אני */
+#about p{max-width:720px;margin-top:18px;font-size:clamp(20px,2.6vw,26px);line-height:1.5;text-wrap:pretty}
+#about small{display:block;width:fit-content;margin:16px 0 6px;padding:8px 18px 9px;background:#fff3b0;color:#3a3420;font-size:17px;font-weight:700;transform:rotate(-3deg);box-shadow:0 8px 16px -10px #0007}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></symbol></svg>
+
+<header class="top">
+  <img class="logo" src="a/c3f44499bb1508f1f77ea45fdddd6e1c.png" alt="MALKI Ai creative studio">
+  <a class="btn wa sm" data-msg="היי מלכי, הגעתי מהדף שלך ואשמח לשמוע איך את יכולה לעזור לעסק שלי" href="#"><svg><use href="#wa"/></svg><span>דברו איתי</span></a>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="stage"><video src="a/8ccbfea5240b3c8a8f630df7bdaade56.mp4" poster="a/5668b1317bc91bad52cb4b407322ae81.jpg" autoplay muted playsinline preload="auto" aria-label="קיר של מסגרות זהות, ומתוך אחת מהן פורץ צבע"></video></div>
+    <h1>לא כל עסק נולד להיכנס למסגרת.</h1>
+    <p class="lead">ה-AI הוא הכלי והידיים. הראש, הרעיון והאסטרטגיה שלי.<br>מודעות, מיתוג, סרטונים ומערכות לעסק שרוצה שיעצרו בשבילו.</p>
+    <div class="ctas">
+      <a class="btn wa" data-msg="היי מלכי, הגעתי מהדף שלך ואשמח לדבר על העסק שלי" href="#"><svg><use href="#wa"/></svg>בואי נדבר על העסק שלי</a>
+      <a class="btn ghost" href="#works">לראות עבודות</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="band same">
+  <div class="wrap">
+    <h2>היום כולם עושים AI.<br>ולכן <b>הכול נראה אותו דבר.</b></h2>
+    <div class="grey" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="lead">עוד תמונה יפה לא תגרום ללקוח לעצור. מה שעוצר אותו הוא רעיון.<br>אצלי כל עבודה מתחילה במחשבה על העסק שלך: מה הוא באמת, מה הלקוח צריך להבין בשנייה אחת, ואיך להפוך את זה לתמונה שאי אפשר לגלול ממנה הלאה.</p>
+  </div>
+</section>
+
+
+<section class="band" id="needs">
+  <div class="wrap">
+    <h2>מה העסק שלך צריך?</h2>
+    <p class="lead" style="margin-top:12px">בחרו, ותראו מה מקבלים.</p>
+    <div class="chips" role="group" aria-label="סוג השירות" id="chips"></div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="works" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>כל מודעה. רעיון אחד.</h2>
+    <p class="lead" style="margin-top:12px">מאחורי כל עבודה יש רעיון. לחצו על תמונה, ותגלו אותו.</p>
+    <div class="works" id="grid" dir="ltr"></div>
+    <div class="wnav"><button aria-label="לעבודות שמימין">→</button><button aria-label="לעבודות שמשמאל">←</button></div>
+  </div>
+</section>
+
+
+
+<section class="band revs">
+  <div class="wrap">
+    <h2>מה הלקוחות כותבים לי</h2>
+    <p class="lead" style="margin-top:12px;color:inherit;opacity:.75">ציטוטים אמיתיים מהוואטסאפ.</p>
+    <div class="rgrid"><div class="rev"><img loading="lazy" src="a/17ddc5c52d5451c6a5de7b55a50bafca.jpg" alt=""><div class="bub"><b>YIDDIS קייטרינג</b>מלכי היקרה ליוותה אותנו בתהליך המיתוג מהתחלה ועד לתוצר המושלם שכלל תפריטים, בניית אתר מהמם שרק גורף מחמאות, ומקווה שכולם יזכו להנות ממה שהיא יכולה לתרום לכל עסק באשר הוא! ממליצה בחום!!!<small>✓✓</small></div></div><div class="rev"><i class="av" style="background:#8c2b3a">O</i><div class="bub"><b>חוי הורביץ · Offix ניהול משרד</b>אני ממליצה בחום על מלכי AI 💛 היא הכינה לי מודעה יפהפייה, אבל מה שבאמת בלט זה הסבלנות והרוגע שלה לאורך כל התיקונים. בלי לחץ, בלי לאבד את החיוך, ועם נכונות אמיתית להגיע בדיוק למה שרציתי.<br>קשה למצוא היום מישהי שגם מוכשרת וגם כיף לעבוד איתה ✨<small>✓✓</small></div></div><div class="rev"><i class="av" style="background:#0f2a44">G</i><div class="bub"><b>גודלבסקי הפקות</b>אני יותר ממרוצה מהתהליך אצל גברת וייס.<br>אפיון מהיר, תוכנית עבודה מסודרת, הייתה פתוחה וקיבלה את הדיוקים שלי.<br>ממליץ בכל פה!<small>✓✓</small></div></div><div class="rev"><i class="av" style="background:#3c5a80">NS</i><div class="bub"><b>NS Tax Services · דוחות מס אמריקאיים</b>יש לי עסק בתחום הכנת דוחות מס אמריקאיים, תחום שמלכי בכלל לא הכירה לפני שהתחלנו לעבוד יחד. מודה שבהתחלה כבר קצת התייאשתי וחשבתי שיהיה לה קשה להבין את הראש שלי ואת מה שאני מחפשת, אבל היא הפתיעה אותי ובגדול!!!<br>היא הייתה קשובה, יצירתית, סבלנית ומקצועית לאורך כל הדרך, והתוצאות פשוט מהממות! מבסוטה ממש 💕💕<small>✓✓</small></div></div><div class="rev"><i class="av" style="background:#5b5a2a">S</i><div class="bub"><b>Specially · מארזי מתנה</b>מקסימום סבלנות, דיוקים והקשבה ללקוח, עד לתוצאה המושלמת!<small>✓✓</small></div></div></div>
+  </div>
+</section>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>נעים להכיר, אני מלכי.</h2>
+    <p>בתור ילדה פירקתי כל דבר שזז.</p>
+    <p>לא היה לי כוח לגהץ? החולצה נכנסה מתחת למזרן.<br>והמגהץ? הוא הכין טוסט.</p>
+    <small>לא לנסות בבית.</small>
+    <p><b>היום אני עושה את זה לעסקים:</b> מחפשת את הפתרון שלא כתוב בהוראות.</p>
+  </div>
+</section>
+
+<section class="band yid">
+  <div class="wrap">
+    <h2>YIDDIS קייטרינג: שפה יוקרתית אחת לכל העסק</h2>
+    <p class="lead" style="margin-top:12px">מיתוג מלא מאפס, כשכל נקודת מגע של העסק מדברת באותה שפה: שחור, זהב ותחושה של אירוע מנצח.</p>
+    <div class="tags"><span>לוגו</span><span>תפריטים</span><span>כרטיס ביקור</span><span>חתימה למייל</span><span>פלייר</span><span>סרטון תדמית</span><span>דף נחיתה</span><span>קטלוג וואטסאפ</span><span>מדבקות לוואטסאפ</span></div>
+    <div class="works tall" id="ygrid" dir="ltr"></div>
+    <div class="wnav"><button aria-label="ימינה">→</button><button aria-label="שמאלה">←</button></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap kal">
+    <div class="plate"><img loading="lazy" src="a/4d98cdb69ec62ebe9cbbd8b3b64f9b39.jpg" alt="קלילה, הדמות של האפליקציה, עושה סימן אוקיי וקורצת"></div>
+    <div>
+      <h2>דיאטה זה כבד.<br>אז בניתי את קלילה.</h2>
+      <p class="lead" style="margin:16px 0 22px">אפליקציה לספירת קלוריות למי שרוצה לשמור על תזונה, אבל בצורה כיפית, חיובית ונעימה. דמות משלה, שפה משלה, והרגשה שזה בכלל לא עונש.<br>ככה אני בונה מערכות: לא רק שיעבדו, אלא שיהיה כיף להשתמש בהן.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn ghost" href="https://myklila.com" target="_blank" rel="noopener">לנסות את קלילה ←</a><a class="btn wa" data-msg="היי מלכי, ראיתי את קלילה ויש לי רעיון למערכת לעסק שלי" href="#"><svg><use href="#wa"/></svg>יש לי רעיון למערכת</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 class="kvh">והסרטונים שמספרים עליה</h3>
+    <div class="works tall" id="kgrid" dir="ltr"></div>
+    <div class="wnav"><button aria-label="ימינה">→</button><button aria-label="שמאלה">←</button></div>
+  </div>
+</section>
+
+<section class="band" id="systems" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>העסק שלך יודע הכול.<br>רק לא איפה זה כתוב.</h2>
+    <p class="lead" style="margin-top:12px">אני בונה מערכות שמרכזות את כל העסק במסך אחד בטלפון: לקוחות, הזמנות, תשלומים ויומן. בחרו שאלה ותראו את ההבדל.</p>
+    <div class="chips" role="group" aria-label="שאלה מהעסק" id="qs"></div>
+    <div class="ask" aria-live="polite"><div class="was"><h3>בלי מערכת</h3><div id="was"></div></div><div class="now"><h3>עם מערכת</h3><div id="now"></div></div></div>
+    <p class="mini">דוגמה להמחשה. השמות והמספרים מומצאים.</p>
+    <div class="gain"><div><b>פחות כסף שנשכח</b><span>רואים מי עוד לא שילם, ושולחים תזכורת.</span></div><div><b>פחות ערבים עם מחברת</b><span>מעדכנים תוך כדי עבודה, בכתיבה או בדיבור.</span></div><div><b>יודעים כמה באמת נשאר</b><span>אחרי ספקים, עובדים והוצאות.</span></div></div>
+    <a class="btn wa" data-msg="היי מלכי, אני רוצה מערכת שתעשה לי סדר בעסק" href="#"><svg><use href="#wa"/></svg>אני רוצה סדר בעסק</a>
+  </div>
+</section>
+
+<section class="band" id="fonts">
+  <div class="wrap">
+    <h2>אותו שם. אופי אחר לגמרי.</h2>
+    <p class="lead" style="margin-top:12px">פונט נכון הוא חצי מהמיתוג. אז אספתי מאות פונטים עבריים חינמיים מכל האתרים, ובניתי להם אתר אחד: רואים, משווים ובוחרים.</p>
+    <label class="try" for="fin">כתבו את שם העסק שלכם</label>
+    <input id="fin" maxlength="18" value="השם שלכם" autocomplete="off">
+    <div class="fwall" id="fwall"></div>
+    <a class="btn ghost" href="https://fonts.bymalki.co.il" target="_blank" rel="noopener">לאתר הפונטים ←</a>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>איך זה עובד?</h2>
+    <div class="steps">
+      <div class="step"><i></i><h3>שולחים לי הודעה</h3><p>מספרים במשפט-שניים על העסק ועל מה שחסר לו. בלי טפסים ובלי התחייבות.</p></div>
+      <div class="step"><i></i><h3>אני חוזרת עם רעיון</h3><p>לא עם תבנית. עם כיוון שנבנה במיוחד לעסק שלך, ולמה דווקא הוא יעבוד.</p></div>
+      <div class="step"><i></i><h3>ה-AI מבצע, אני מלטשת</h3><p>הכלים עושים את העבודה הכבדה, ואני דואגת לכל פרט עד שזה מושלם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <h2>העסק שלך מחכה לרעיון שלו.</h2>
+    <p class="lead">שלחו הודעה, ונתחיל לחשוב ביחד.</p>
+    <a class="btn wa" data-msg="היי מלכי, הגעתי מהדף שלך ואשמח לדבר על העסק שלי" href="#"><svg><use href="#wa"/></svg>בואי נדבר על העסק שלי</a>
+    <p class="phone">מעדיפים לדבר בטלפון? <a href="tel:0583205001">058-3205001</a></p>
+  </div>
+</section>
+
+<footer>MALKI · Ai creative studio</footer>
+
+<a class="btn wa float" data-msg="היי מלכי, הגעתי מהדף שלך ואשמח לדבר על העסק שלי" href="#" aria-label="שליחת הודעה בוואטסאפ"><svg><use href="#wa"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תמונה מוגדלת"><button id="lbx" aria-label="סגירה">✕</button><div class="lbin"><div class="pair" id="lbp"></div><div id="lbt"></div></div></div>
+
+<script>
+{
+const WA='972533428090';
+const link=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+const bindWa=root=>root.querySelectorAll('[data-msg]').forEach(a=>{a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+const NEEDS=[
+ {k:'ad',t:'מודעה שעוצרת גלילה',h:'מודעה עם רעיון, לא רק עיצוב',img:'a/eae6915928bad8beb7234db3d93cb4ed.jpg',alt:'מודעת NS Tax: האותיות NS כמבוך',
+  li:['רעיון ויזואלי אחד שמספר את כל הסיפור','כותרת חדה שנשארת בראש','מותאמת לעיתון, לסטטוס ולרשתות'],m:'היי מלכי, אני צריך/ה מודעה שעוצרת גלילה לעסק שלי'},
+ {k:'brand',t:'מיתוג ולוגו',h:'מיתוג עם אסטרטגיה, לא עוד לוגו מ-AI',img:'a/da1a407c1c20fc097f00a807a5c4c8ed.jpg',alt:'מיתוג YIDDIS קייטרינג',
+  li:['חשיבה על מה העסק משדר ולמי','לוגו, צבעים וגופנים בשפה אחת','כל החומרים: כרטיס, תפריט, חתימה, וואטסאפ'],m:'היי מלכי, אני מחפש/ת מיתוג ולוגו לעסק שלי'},
+ {k:'video',t:'סרטון תדמית',h:'סרטון שלא דומה לאף סרטון אחר',img:'a/0c90133793af85f829273716b78ece62.jpg',alt:'פריים מסרטון התדמית של YIDDIS',
+  li:['תסריט עם רעיון ותפנית','ויזואליה, קריינות ומוזיקה ב-AI','קצר, קצבי ומוכן לסטטוס ולרשתות'],m:'היי מלכי, אני רוצה סרטון תדמית לעסק שלי'},
+ {k:'system',t:'מערכת שחוסכת זמן',h:'מערכת שעובדת בשבילך',img:'a/b0db9a37cb25db0ec6d819d585c163bc.jpg',alt:'פריים מסרטון תיק העבודות של YIDDIS',
+  li:['דף נחיתה שהלקוח בוחר בו, וההזמנה מגיעה מסודרת לוואטסאפ','מערכות ניהול פשוטות שחוסכות טלפונים וניירת','נבנות בדיוק לפי איך שהעסק שלך עובד'],m:'היי מלכי, אני רוצה מערכת שתחסוך לי זמן בעסק'}
+];
+const chips=document.getElementById('chips'),ans=document.getElementById('answer');
+chips.innerHTML=NEEDS.map((n,i)=>`<button class="chip" aria-pressed="${i==0}" data-i="${i}">${n.t}</button>`).join('');
+const show=i=>{const n=NEEDS[i];
+ ans.innerHTML=`<div><h3>${n.h}</h3><ul>${n.li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn wa" data-msg="${n.m}" href="#"><svg><use href="#wa"/></svg>זה מה שאני צריך/ה</a></div><img src="${n.img}" alt="${n.alt}">`;
+ bindWa(ans);chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(+b.dataset.i)});
+show(0);
+
+const WORKS=[
+ ['a/eae6915928bad8beb7234db3d93cb4ed.jpg','NS Tax Services','דוח מס מורכב הוא מבוך. האותיות של העסק הן הדרך המוארת החוצה.',
+  'דוחות מס אמריקאיים נשמעים מפחידים ומסובכים, והלקוח לא יודע מאיפה להתחיל.',
+  'האותיות NS של הלוגו הופכות למבוך, עם שמות הטפסים שכולם מכירים (FBAR, PFIC, 1040), ונתיב מואר שמוביל החוצה.',
+  'הלקוח מזהה בשנייה את הבלבול שלו, ובאותו רגע רואה שיש מי שמכיר את הדרך. השם של העסק הוא הדרך עצמה, אז הוא נחרט בזיכרון.'],
+ [['a/98c4891f21158a14036adebdd7b72fe1.jpg','a/2880c1082278676949c6399cac09a6ea.jpg'],'גודלבסקי הפקות','שתי מודעות, שפה אחת: מנצח על תזמורת, ואולם שיושב בתוך תו.',
+  'כל מפיק מבטיח "הפקה מושלמת". צריך להראות את זה, לא רק להגיד, ובכמה מודעות בלי לחזור על עצמי.',
+  'במודעה הראשונה יד של מנצח עם שרביט, וכל רכיבי האירוע (במה, תאורה, סאונד, מסכים, הושבה ופרחים) נעים סביבו כמו תזמורת. בשנייה תו מוזיקלי גדול, ובתוכו אולם אירועים מואר.',
+  'הסלוגן "מנצחים על כל פרט" הופך לתמונה, ורואים שליטה בכל רכיב. המוזיקה היא חוט שמחבר בין המודעות, כך שכל מודעה חדשה מחזקת את המותג במקום להתחיל מאפס.'],
+ ['a/37b440e9f712fa84e4395938b35c750a.jpg','עופר אדריכלים','"יהיה בסדר" הוא סלע סדוק. בית עומד רק על תכנון מדויק.',
+  'משפחות חוסכות על תכנון, ואומרות "יהיה בסדר", עד שזה עולה להן ביוקר.',
+  'בית חלומות שעומד על סלע סדוק שכתוב עליו "יהיה בסדר", לצד תוכנית אדריכלית מסודרת עם וי על כל שלב.',
+  'לקחתי משפט שכולם אומרים והפכתי אותו לסכנה שרואים בעיניים. הקורא מרגיש את הסיכון ומיד רואה את הפתרון.'],
+ ['a/abc3b67fbbc6a4d42005aed95c3070e6.jpg','מסלול מחושב · ייעוץ משכנתאות','לא מתאימים את המשפחה למשכנתא. שלושה מסלולים, בית אחד.',
+  'משכנתא מרגישה כמו משהו שכופים על המשפחה, ויועצים נשמעים כולם אותו דבר.',
+  'היפוך של משפט: "לא מתאימים את המשפחה למשכנתא, מתאימים את המשכנתא למשפחה". בשרטוט, שלושה מסלולים (פריים, קבועה, צמודה) מובילים לאותו בית.',
+  'ההיפוך עוצר את העין, והשרטוט מסביר מקצועיות בלי מילים. המסר הוא התאמה אישית, וזה מה שמבדל את היועצת.'],
+ ['a/6f9a2aa5def0516a42eebbc8d63038c1.jpg','Offix · ניהול משרד','הניירת הופכת למטוס נייר, והעסק ממריא.',
+  'בעלי עסקים טובעים בניירת, אבל לא רוצים להעסיק מזכירה במשרה מלאה.',
+  'ערמת הניירת על השולחן הופכת למטוס נייר שממריא למעלה.',
+  'התמונה מראה את הרגע שבו העול הופך לתנופה. "תשחרר" מדבר לרגש, והשירותים מופיעים רק אחרי שהלקוח כבר רוצה.'],
+ ['a/7473711abf3d521ceb70d8c2d14411ca.jpg','Specially · מארזי מתנה','המתנה יושבת בתוך בועת וואטסאפ: מזמינים בהודעה, בלי לצאת מהבית.',
+  'מארזי מתנה, כשההזמנות נעשות בוואטסאפ, עם איסוף עצמי או משלוח באזור. צריך שהלקוח יבין כמה זה פשוט.',
+  'המארז יושב בתוך בועת וואטסאפ, עם הכותרת "המתנה המושלמת (כמעט) בידייך".',
+  'הבועה אומרת בלי מילים: מזמינים בהודעה, והמתנה מגיעה אלייך. אין צורך לצאת מהבית. ה"כמעט" מסקרן ומשאיר רק צעד אחד: לשלוח הודעה.'],
+ ['a/f668b8dd176f0d85e583dbb0610791e3.jpg','MALKI · הסטודיו שלי','קיר של מסגרות זהות, ועסק אחד שפורץ החוצה בצבע.',
+  'להסביר מה הסטודיו עושה בלי רשימת שירותים משעממת.',
+  'קיר של מסגרות אחידות ואפורות, ואחת שהצבע פורץ ממנה החוצה.',
+  'זו בדיוק ההבטחה שלי: העסק שלך לא ייראה כמו כולם.']
+];
+document.getElementById('grid').innerHTML=WORKS.map(([f,n,i],k)=>`<button class="work" data-k="${k}"><div class="pair">${[].concat(f).map(x=>`<img loading="lazy" src="${x}" alt="מודעה עבור ${n}">`).join('')}</div><span><b>${n}</b>${i}<em>לאסטרטגיה המלאה ←</em></span></button>`).join('');
+const lb=document.getElementById('lb');
+/* תנועה איטית מימין לשמאל. כמה עותקים ללולאה רציפה; SPEED = פיקסלים בשנייה */
+const strip=(id,copies)=>{const g=document.getElementById(id),SPEED=28,one=g.innerHTML,n=g.children.length,nav=g.nextElementSibling.children;
+ g.innerHTML=one.repeat(copies);
+ const still=matchMedia('(prefers-reduced-motion:reduce)');
+ [...g.children].forEach((c,i)=>{if(i<n||i>=2*n){c.setAttribute('aria-hidden','true');c.tabIndex=-1}});
+ const set=()=>g.children[n].offsetLeft-g.children[0].offsetLeft;
+ let pos=0,last=0,until=0,hover=false,touch=false,seen=false,ready=false;
+ const wait=ms=>{until=performance.now()+ms};
+ g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+ g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hover=false});
+ g.addEventListener('touchstart',()=>{touch=true},{passive:true});
+ ['touchend','touchcancel'].forEach(t=>g.addEventListener(t,()=>{touch=false;wait(1800)},{passive:true}));
+ g.addEventListener('wheel',()=>wait(1500),{passive:true});
+ g.addEventListener('focusin',()=>{if(g.querySelector(':focus-visible'))wait(6000)});
+ const go=d=>{wait(2500);g.scrollBy({left:d*Math.min(360,innerWidth*.8),behavior:still.matches?'auto':'smooth'})};
+ nav[0].onclick=()=>go(1);
+ nav[1].onclick=()=>go(-1);
+ new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(g);
+ const tick=t=>{requestAnimationFrame(tick);
+  const dt=Math.min(t-last,60);last=t;if(!seen)return;
+  const w=set();if(w<50)return;
+  if(!ready){ready=true;g.scrollLeft=pos=w}
+  if(hover||touch||t<until||still.matches||lb.classList.contains('on')){pos=g.scrollLeft;return}
+  if(Math.abs(g.scrollLeft-pos)>2)pos=g.scrollLeft;
+  pos+=SPEED*dt/1000;
+  if(pos>=2*w)pos-=w;else if(pos<w*.5)pos+=w;
+  g.scrollLeft=pos};
+ requestAnimationFrame(tick)};
+strip('grid',3);
+/* ידייס וקלילה: [תמונות, שם, משפט, מזהה סרטון] */
+const YID=[
+ [['a/b0db9a37cb25db0ec6d819d585c163bc.jpg'],'לוגו','ארטישוק בזהב, באמצע זר. מבינים "יוקרה" לפני שקוראים מילה.'],
+ [['a/da1a407c1c20fc097f00a807a5c4c8ed.jpg'],'פלייר','"לאירוע מנצח בטעם בלתי נשכח".'],
+ [['a/c7fe3246e9a557ad936babb75cf6122b.jpg'],'סרטון תדמית','מתחיל בהחלטות של בעלי האירוע, ונגמר באוכל.','y1'],
+ [['a/3cf096ae72bbf6a1ccb210b2db1448e4.jpg','a/f48228a42fbb45deb9144ed070668fd7.jpg'],'תפריטים','כריכה ועמודי בחירה, באותו עור שחור ובאותו זהב.'],
+ [['a/98d63c7adc1c9c9734f793a66c907ac3.jpg'],'כרטיס ביקור וחתימה למייל','אותה שפה, גם בכיס וגם בתיבת המייל.']
+];
+const KAL=[
+ [['a/5e45b67e03db902c9bb359d51b5a9b7f.jpg'],'"אני? אני דווקא שומרת."','כולן מכירות את הכפית של "חבל לזרוק".','k1'],
+ [['a/a2ea5c1c13ffebd7ff6456e0abee6282.jpg'],'"רק עוגייה אחת."','מכאן ועד המקרר הדרך קצרה.','k3'],
+ [['a/1110a8df4e9fcafb23f8e43966d6ed69.jpg'],'"אומרים שאני יותר מדי."','סופגנייה אחת עם רגשות.','k4'],
+ [['a/78f169214a660d583c2c1939a890b765.jpg'],'"מה בוחרים?!"','או כלום, או הכול. או קלילה.','k2']
+];
+const gallery=(id,A,copies)=>{const g=document.getElementById(id);
+ g.innerHTML=A.map(([f,n,t,v],k)=>`<button class="work" data-k="${k}"><div class="pair${v?' play':''}">${f.map(x=>`<img loading="lazy" src="${x}" alt="${n.replace(/"/g,'')}">`).join('')}</div><span><b>${n}</b>${t}<em>${v?'לצפייה בסרטון':'להגדלה'} ←</em></span></button>`).join('');
+ g.addEventListener('click',e=>{const w=e.target.closest('.work');if(!w)return;const [f,n,t,v]=A[+w.dataset.k],p=document.getElementById('lbp');
+  if(v){p.innerHTML='<video controls playsinline></video>';const o=p.firstChild;o.poster=f[0];const go=()=>{o.src=VID[v];o.play().catch(()=>{})};
+   VID[v]?go():addEventListener('vids',()=>o.isConnected&&go(),{once:true})}
+  else p.innerHTML=f.map(x=>`<img src="${x}" alt="${n.replace(/"/g,'')}">`).join('');
+  document.getElementById('lbt').innerHTML=`<h3>${n}</h3><p>${t}</p>`;lb.classList.add('on');document.getElementById('lbx').focus()});
+ strip(id,copies)};
+gallery('ygrid',YID,4);gallery('kgrid',KAL,5);
+const close=()=>{lb.classList.remove('on');document.getElementById('lbp').innerHTML=''};
+const VID=window.VID={};
+document.getElementById('grid').addEventListener('click',e=>{const w=e.target.closest('.work');if(!w)return;const d=WORKS[+w.dataset.k];document.getElementById('lbp').innerHTML=[].concat(d[0]).map(x=>`<img src="${x}" alt="מודעה עבור ${d[1]}">`).join('');document.getElementById('lbt').innerHTML=`<h3>${d[1]}</h3><h4>האתגר</h4><p>${d[3]}</p><h4>הרעיון</h4><p>${d[4]}</p><h4>למה זה עובד</h4><p>${d[5]}</p>`;lb.classList.add('on');document.getElementById('lbx').focus()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbx')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+
+/* מערכות: שאלה אחת, שתי תשובות */
+{const Q=[
+ ['מי עוד לא שילם לי?',['רגע, זה במחברת הכחולה','נדמה לי שכהן העביר בביט. או שזה היה לוי?','לחפש בוואטסאפ: "העברתי"'],'3 לקוחות, 4,200 ₪',[['כהן','1,800 ₪'],['לוי','1,500 ₪'],['פרידמן','900 ₪']]],
+ ['כמה הרווחתי החודש?',['נכנס הרבה. אז איפה הכסף?','קבלות בתא הכפפות','נשב על זה בסוף החודש'],'נשארו 11,300 ₪',[['נכנס','28,500 ₪'],['ספקים','12,400 ₪'],['עובדים והוצאות','4,800 ₪']]],
+ ['מה יש לי מחר?',['כתבתי את זה על פתק. איפה הפתק?','הלקוחה מרמה ג\' אמרה 9 או 10?','להתקשר לכולם הערב'],'3 עבודות מחר',[['09:00','משפחת כהן'],['11:30','משפחת לוי'],['15:00','מדידה, פרידמן']]],
+ ['מה עם ההזמנה שלי?',['שאלה טובה. אני בודק וחוזר אליך','להתקשר לספק. שוב','הלקוח מתקשר פעם שלישית'],'מוכנה, מגיעה ביום שלישי',[['הוזמן מהספק','✓'],['הגיע למחסן','✓'],['נקבע מועד','יום ג\', 10:00']]]
+ ],q=document.getElementById('qs');
+ const pick=i=>{const [,a,h,l]=Q[i];document.getElementById('was').innerHTML=a.map(x=>`<p>${x}</p>`).join('');
+  document.getElementById('now').innerHTML=`<strong>${h}</strong><ul>${l.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul>`;
+  q.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i))};
+ q.innerHTML=Q.map((x,i)=>`<button class="chip" data-i="${i}">${x[0]}</button>`).join('');
+ q.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(+c.dataset.i)});pick(0)}
+/* פונטים: השם של הגולש בשמונה פונטים */
+{const F=[['Karantina',700,1.35],['Gveret Levin',400,1],['Frank Ruhl Libre',900,1],['Rubik Bubbles',400,.95],['Suez One',400,1],['Amatic SC',700,1.3],['Rubik Maze',400,.95],['Secular One',400,1]],
+ w=document.getElementById('fwall'),f=document.getElementById('fin');
+ w.innerHTML=F.map(x=>`<div><span style="font-family:'${x[0]}',Heebo;font-weight:${x[1]}"></span></div>`).join('');
+ const draw=()=>{const t=f.value.trim()||'השם שלכם';[...w.children].forEach((d,i)=>{const e=d.firstChild;e.textContent=t;let z=44*F[i][2];e.style.fontSize=z+'px';const room=d.clientWidth-28;if(e.offsetWidth>room)e.style.fontSize=Math.max(13,z*room/e.offsetWidth)+'px'})};
+ f.addEventListener('input',draw);f.addEventListener('focus',()=>{if(f.value==='השם שלכם')f.select()});addEventListener('resize',draw);
+ draw();document.fonts.ready.then(draw);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',draw)}
+
+bindWa(document);
+}
+</script>
+<script type="text/plain" id="v-y1" data-u="a/710fcb880f3c3872b940daf5fa5f4722.mp4"></script>
+<script type="text/plain" id="v-k1" data-u="a/c248865403b6d5d3ab59b85a9b1e97d0.mp4"></script>
+<script type="text/plain" id="v-k3" data-u="a/067094fd695c410f786f3a12c0282eae.mp4"></script>
+<script type="text/plain" id="v-k4" data-u="a/adf6f36ff5bc25ac5c2cd92e03f8b2f4.mp4"></script>
+<script type="text/plain" id="v-k2" data-u="a/2640498dc844a8798c26f374107182ed.mp4"></script>
+<script>
+{for(const d of document.querySelectorAll('script[id^="v-"]')){VID[d.id.slice(2)]=d.dataset.u;d.remove()}
+dispatchEvent(new Event('vids'))}
+</script>
+<script>
+{ const secs=[...document.querySelectorAll('section.band')],COL=['--pink','--teal','--orange'],N=36,TAU=Math.PI*2;
+ /* גובה השפה (0 למטה, 1 למעלה) לפי מיקום x והתקדמות הגלילה t */
+ const SHAPE=[
+  (x,t)=>.5+(x-.5)*(1-1.5*t)+.07*Math.sin(x*TAU+t*3),
+  (x,t)=>.5+.36*Math.sin(x*TAU*.95+.6+t*3.4)*(1-.35*t),
+  (x,t)=>.12+(1-.55*t)*.82*Math.sin(Math.PI*Math.min(1,Math.max(0,x*.86+.02+.12*t))),
+  (x,t)=>.5-(x-.5)*(1-1.5*t)+.07*Math.sin(x*TAU*1.2-t*3)];
+ const E=[];
+ secs.forEach((s,i)=>{const p=s.previousElementSibling;if(!p||!p.matches('section.band'))return;
+  const d=document.createElement('div');d.className='edge';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path/><path/></svg>';
+  const [a,b]=d.querySelectorAll('path');a.style.fill=`var(${COL[E.length%3]})`;
+  p.classList.add('over');E.push({s,d,a,b,f:SHAPE[E.length%4],t:null,flip:E.length%2})});
+ E.forEach(e=>e.s.before(e.d));
+ const paint=()=>E.forEach(e=>{const c=getComputedStyle(e.s);let col=c.backgroundColor;
+  if(/,\s*0\)$|transparent/.test(col)){const m=c.backgroundImage.match(/(?:rgba?|color|oklab|oklch)\([^)]*\)/);col=m?m[0]:getComputedStyle(document.body).backgroundColor}e.b.style.fill=col});
+ const shape=(e,t)=>{const top=[],rib=[];
+  for(let k=0;k<=N;k++){const x=k/N,y=100-92*Math.min(1,Math.max(.02,e.f(x,t))),u=e.flip?1-x:x,
+   th=Math.max(0,17*Math.pow(Math.sin(Math.PI*Math.min(1,u*.93+.07)),.7)*(1-.45*u)+2.2*Math.sin(x*23+t*2));
+   top.push(`${(x*100).toFixed(2)} ${y.toFixed(2)}`);rib.push(`${(x*100).toFixed(2)} ${(y-th).toFixed(2)}`)}
+  e.b.setAttribute('d',`M0 102L${top.join('L')}L100 102Z`);
+  e.a.setAttribute('d',`M${rib.join('L')}L${top.slice().reverse().join('L')}Z`)};
+ paint();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)E.forEach(e=>shape(e,.5));
+ else{let raf=0;
+  const draw=()=>{raf=0;let mv=false;const H=innerHeight;
+   for(const e of E){const y=e.d.getBoundingClientRect().top;if(e.t!==null&&(y<-40||y>H+220))continue;
+    const w=Math.min(1,Math.max(0,1-y/H));const n=e.t===null?w:e.t+(w-e.t)*.14;
+    if(Math.abs(w-n)>.002)mv=true;e.t=n;shape(e,n)}
+   if(mv)ask()};
+  const ask=()=>{raf||(raf=requestAnimationFrame(draw))};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw()}
+ const re=()=>paint();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);
+ new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script>
+{const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const dots='<i class="dots"><s></s><s></s><s></s></i>';
+ const near=(el,set)=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();set()}},{rootMargin:'900px 0px'});io.observe(el)};window.near=near;
+ const screen=(id,o)=>{const g=document.getElementById(id);if(!g)return;
+  const src=[...g.children].filter(c=>c.getAttribute('aria-hidden')!=='true');if(!src.length)return;
+  const tab=document.createElement('div');tab.className='tab '+o.cls;
+  tab.innerHTML=`<div class="dev">${dots}${o.ink||''}<div class="run"><div class="track" dir="ltr"></div></div></div>`;
+  const run=tab.querySelector('.run'),tr=tab.querySelector('.track'),times=Math.max(1,Math.ceil(1500/(src.length*120)))*2;
+  for(let k=0;k<times;k++)src.forEach(w=>{const b=document.createElement('button'),n=w.querySelector('b').textContent,im=document.createElement('div');
+   b.type='button';b.setAttribute('aria-label',n);im.className='im'+(w.querySelector('.play')?' vid':'');
+   w.querySelectorAll('img').forEach(x=>{const i=new Image();i.alt='';i.decoding='async';i.dataset.s=x.src;im.append(i)});b.append(im);
+   if(o.names){const s=document.createElement('small');s.textContent=n;b.append(s)}
+   b.onclick=()=>w.click();if(k){b.setAttribute('aria-hidden','true');b.tabIndex=-1}tr.append(b)});
+  g.before(tab);g.style.display='none';near(tab,()=>tab.querySelectorAll('img').forEach(i=>i.src=i.dataset.s));const nav=g.nextElementSibling;if(nav&&nav.matches('.wnav'))nav.style.display='none';
+  if(still)return;
+  /* זז לאט לבד, ואפשר להחליק באצבע. עוצר במגע, בעכבר ובמקלדת */
+  let pos=0,last=0,until=0,hold=false,seen=false;const wait=ms=>{until=performance.now()+ms};
+  run.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});run.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold=false});
+  run.addEventListener('touchstart',()=>{hold=true},{passive:true});
+  ['touchend','touchcancel'].forEach(t=>run.addEventListener(t,()=>{hold=false;wait(1600)},{passive:true}));
+  run.addEventListener('wheel',()=>wait(1500),{passive:true});run.addEventListener('focusin',()=>{if(run.querySelector(':focus-visible'))wait(6000)});
+  const step=t=>{if(!seen)return;const dt=Math.min(50,t-last);last=t;const half=tr.scrollWidth/2;
+   if(hold||t<until)pos=run.scrollLeft;else{pos+=o.dir*24*dt/1000;if(pos>=half)pos-=half;if(pos<=0)pos+=half;run.scrollLeft=pos}
+   requestAnimationFrame(step)};
+  new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){last=performance.now();requestAnimationFrame(step)}}).observe(run)};
+ /* כתם הצבע מהלוגו */
+ let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647,P=['#12b3c8','#35c6d4','#1b9fd0','#7a4fc0','#e2177e','#f0418f','#e2177e','#ff5a4d','#ff8a1f','#ffa63d'];let ink='';
+ for(let k=0;k<44;k++){const u=k/43,o=(u-.5)*190+(rnd()-.5)*26,l=330+rnd()*250,c=(rnd()-.5)*150,w=5+rnd()*15,x0=-l+c,x1=l+c,f=n=>n.toFixed();
+  ink+=`<path fill="${P[Math.min(9,Math.floor((u*.8+rnd()*.2)*10))]}" opacity="${(.72+rnd()*.28).toFixed(2)}" d="M${f(x0)} ${f(o)}Q${f(x0*.4)} ${f(o-w)} ${f(x1)} ${f(o-w*.15)}Q${f(x1*.35)} ${f(o+w)} ${f(x0)} ${f(o)}Z"/>`}
+ for(let k=0;k<26;k++)ink+=`<circle fill="${P[Math.floor(rnd()*10)]}" cx="${((k%2?1:-1)*(400+rnd()*190)).toFixed()}" cy="${((rnd()-.5)*200).toFixed()}" r="${(1.5+rnd()*6).toFixed(1)}"/>`;
+ screen('grid',{cls:'paint',dir:1,ink:`<svg class="ink" viewBox="-600 -300 1200 600" preserveAspectRatio="none" aria-hidden="true"><g transform="rotate(-24)">${ink}</g></svg>`});
+ screen('ygrid',{cls:'gold-dev',dir:-1,names:true});
+ const q=document.getElementById('qs'),ask=q&&q.parentElement.querySelector('.ask');
+ if(ask){const d=document.createElement('div');d.className='sysd';d.innerHTML=`<div class="dev">${dots}</div>`;q.before(d);d.firstChild.append(q,ask)}
+}
+</script>
+<script>
+{/* קלילה: ארבעת הסרטונים מתחלפים בתוך הטלפון */
+ const g=document.getElementById('kgrid'),kal=document.querySelector('.kal');
+ if(g&&kal){const src=[...g.children].filter(c=>c.getAttribute('aria-hidden')!=='true'),w=document.createElement('div');w.className='phw';
+  w.innerHTML=`<div class="ph kph"><div class="kscr"></div></div><div class="kdots" aria-hidden="true">${'<s></s>'.repeat(src.length)}</div>`;
+  const sc=w.querySelector('.kscr'),D=[...w.querySelectorAll('.kdots s')];
+  src.forEach(o=>{const b=document.createElement('button'),i=new Image(),t=document.createElement('b'),n=o.querySelector('b').textContent;b.type='button';b.setAttribute('aria-label','לצפייה בסרטון: '+n);
+   i.alt='';i.dataset.s=o.querySelector('img').src;t.textContent=n;b.append(i,document.createElement('i'),t);b.onclick=()=>{stop=performance.now()+15000;o.click()};sc.append(b)});
+  const plate=kal.querySelector('.plate');if(plate){plate.before(w);w.append(plate)}else kal.prepend(w);
+  near(w,()=>w.querySelectorAll('.kscr img').forEach(i=>i.src=i.dataset.s));const box=g.parentElement;if(!box.contains(kal))box.style.display='none';else{g.style.display='none';const n=g.nextElementSibling;if(n&&n.matches('.wnav'))n.style.display='none';box.querySelectorAll('.kvh').forEach(x=>x.style.display='none')}
+  let stop=0,seen=false;const at=()=>Math.round(sc.scrollLeft/sc.clientWidth),mark=()=>D.forEach((d,k)=>d.classList.toggle('on',k===at()));mark();
+  sc.addEventListener('scroll',mark,{passive:true});
+  ['touchstart','pointerdown','wheel','focusin'].forEach(e=>sc.addEventListener(e,()=>{stop=performance.now()+8000},{passive:true}));
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.4}).observe(sc);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(seen&&!document.hidden&&performance.now()>stop)sc.scrollTo({left:(at()+1)%src.length*sc.clientWidth,behavior:'smooth'})},3400)}
+ /* הפונטים: כותבים את השם בתוך הטלפון */
+ const s=document.getElementById('fonts'),wr=s&&s.querySelector('.wrap'),wall=document.getElementById('fwall'),fin=document.getElementById('fin');
+ if(wr&&wall&&fin){const f=document.createElement('div'),t=document.createElement('div'),p=document.createElement('div'),btn=wr.querySelector('.btn');f.className='fgrid';p.className='ph fph';p.innerHTML='<div class="in"></div>';
+  [...wr.children].forEach(c=>{if(c.matches('h2,.lead'))t.append(c)});
+  const lab=wr.querySelector('.try');p.firstChild.append(...[lab,fin,wall].filter(Boolean));f.append(t,p);wr.prepend(f);
+  const place=()=>{if(!btn)return;if(innerWidth>760)t.append(btn);else{btn.classList.add('go');f.append(btn)}};place();addEventListener('resize',place);
+  dispatchEvent(new Event('resize'))}
+}
+</script>
+
+<script>
+/* הכפתור הצף נעלם כשכבר רואים כפתור וואטסאפ גדול בפתיחה או בסיום */
+{const f=document.querySelector('.float'),on=new Set();f.style.transition='opacity .25s,visibility .25s';
+ const io=new IntersectionObserver(E=>{E.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));f.style.opacity=on.size?0:1;f.style.visibility=on.size?'hidden':'visible'});
+ document.querySelectorAll('.hero,.end').forEach(x=>io.observe(x))}
+</script>
+</body>
+</html>
