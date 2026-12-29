@@ -325,6 +325,70 @@ section.band.end{background:linear-gradient(180deg,var(--navy),#16395c)}
 /* מי אני */
 #about p{max-width:720px;margin-top:18px;font-size:clamp(20px,2.6vw,26px);line-height:1.5;text-wrap:pretty}
 #about small{display:block;width:fit-content;margin:16px 0 6px;padding:8px 18px 9px;background:#fff3b0;color:#3a3420;font-size:17px;font-weight:700;transform:rotate(-3deg);box-shadow:0 8px 16px -10px #0007}
+
+/* מערכות: השוואה אינטראקטיבית בין פתקים למערכת מסודרת */
+#systems .compare{margin:32px 0 28px;max-width:860px}
+.compare-hint{font-size:15px;color:var(--soft);margin:0 0 11px;text-align:center}
+.compare-stage{position:relative;height:clamp(480px,67vw,560px);border-radius:23px;overflow:hidden;isolation:isolate;background:#f5e9d5;box-shadow:0 22px 44px -26px #0f2a4477;border:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.compare-scene{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.paper-scene{background:repeating-linear-gradient(5deg,#0000 0 14px,#7a4e2c08 14px 15px),linear-gradient(135deg,#e5cda7,#c9aa7d);color:#323c53}
+.paper-sheet{position:absolute;width:62%;height:75%;left:19%;top:12%;transform:rotate(-9deg);padding:26px 17px;background:repeating-linear-gradient(#fffdf3 0 26px,#a7bdcf70 26px 27px);box-shadow:3px 14px 24px #4e342060;border:1px solid #ece7d8;color:#455375}
+.paper-sheet b,.paper-sheet span{display:block;margin-bottom:13px;font-size:15px}
+.paper-sheet b{font-size:25px;margin-bottom:24px}
+.memo{position:absolute;width:clamp(115px,24%,170px);min-height:99px;padding:clamp(9px,2vw,16px);display:flex;flex-direction:column;justify-content:center;gap:3px;background:#fff1a6;color:#233b59;box-shadow:3px 9px 13px #50391840;font-size:clamp(13px,2vw,18px);line-height:1.3;transform:rotate(var(--rot,0deg));text-align:right}
+.memo::before{content:"";position:absolute;width:35%;height:12px;background:#ffffff68;left:32.5%;top:-6px;transform:rotate(-4deg)}
+.memo strong{font-size:clamp(16px,3vw,25px);font-weight:900;white-space:nowrap}
+.memo small{font-size:clamp(11px,1.7vw,14px);color:#47536a}
+.m1{left:7%;top:14%;--rot:-10deg;background:#fff0a5}
+.m2{left:36%;top:6%;--rot:5deg;background:#def3aa}
+.m3{right:5%;top:16%;--rot:10deg;background:#ffd2e7}
+.m4{left:23%;top:34%;--rot:9deg;background:#ffe195}
+.m5{right:8%;top:42%;--rot:-8deg;background:#d9f1ff}
+.m6{left:5%;top:60%;--rot:-11deg;background:#ffd2e7}
+.m7{left:41%;top:54%;--rot:8deg;background:#fff1a6}
+.m8{right:5%;bottom:6%;--rot:7deg;background:#e0f1b3}
+.m9{left:27%;bottom:7%;--rot:-5deg;background:#fffaf0}
+.app-scene{clip-path:inset(0 calc(100% - var(--cut)) 0 0);background:linear-gradient(145deg,#0f2a44,#214663);color:#102d48}
+.dashboard{width:min(94%,550px);max-height:96%;border-radius:21px;background:#f1f5f9;box-shadow:0 22px 45px #0005;overflow:hidden;border:1px solid #ffffff70}
+.dash-top{display:flex;align-items:center;gap:12px;padding:11px 16px;color:#fff;background:#0f2a44}
+.dash-icon{display:grid;place-items:center;border-radius:12px;background:#ffffff18;width:42px;height:42px;color:#8de7e7;flex:none}
+.dash-icon svg{width:24px;height:24px}
+.dash-top b,.dash-top small{display:block;line-height:1.25}
+.dash-top b{font-size:19px}
+.dash-top small{font-size:12px;font-weight:400;color:#c1d3e3}
+.dash-menu{margin-inline-start:auto;opacity:.7;font-size:20px}
+.dash-body{padding:12px 14px 14px;display:grid;gap:9px;text-align:right}
+.dash-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dash-metrics>div{background:#fff;border:1px solid #dfe8f0;padding:10px 12px;border-radius:11px;min-width:0}
+.dash-metrics small{display:block;font-size:13px;color:#4a657d;line-height:1.2}
+.dash-metrics strong{display:block;font-size:clamp(19px,3.6vw,29px);line-height:1.25;font-weight:900;text-align:right;margin-top:3px;white-space:nowrap}
+.dash-metrics .positive{color:#177954}
+.dash-metrics .dash-balance{background:#dff5ed;border-color:#c4eadd;color:#075f4b}
+.dash-metrics .dash-unpaid{background:#fff2d5;border-color:#f0ddaf;color:#935a04}
+.dash-list{background:#fff;border:1px solid #dfe8f0;border-radius:11px;padding:10px 12px}
+.dash-list h3{font-size:16px;margin:0 0 5px}
+.dash-line{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #e6edf3;padding:6px 0;font-size:14px}
+.dash-line span{display:flex;align-items:center;gap:7px}
+.dash-line i{font-style:normal;display:grid;place-items:center;border-radius:50%;width:25px;height:25px;background:#e0eaf3;color:#2c5374;font-size:13px;font-weight:800}
+.dash-line b{white-space:nowrap}
+.dash-next{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #dfe8f0;border-radius:9px;padding:8px 12px;font-size:13px}
+.dash-next b{color:#177954;white-space:nowrap}
+.dash-tomorrow b{color:#254665}
+.scene-label{position:absolute;z-index:2;top:13px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;box-shadow:0 4px 10px #0002}
+.label-mess{right:13px;background:#fff;color:#463626}
+.label-order{left:13px;background:#e2fff6;color:#075f4b}
+.compare-line{position:absolute;z-index:4;top:0;bottom:0;left:clamp(2px,var(--cut),calc(100% - 2px));width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 10px #0004}
+.compare-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#0f2a44;font-size:30px;font-weight:900;box-shadow:0 5px 24px #0007}
+.compare-stage:focus-within .compare-line span{outline:3px solid #12b3c8;outline-offset:4px}
+.compare-slider{position:absolute;inset:0;z-index:5;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y;direction:ltr}
+.compare-actions{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.compare-actions button{min-height:44px;padding:7px 17px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 15px Heebo,sans-serif;cursor:pointer}
+.compare-actions button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.compare-actions button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#systems .mini{text-align:center;margin:10px 0 0}
+@media(max-width:520px){.compare-stage{height:505px;border-radius:18px}.dashboard{width:94%;max-height:94%;border-radius:16px}.dash-top{padding:11px 12px}.dash-body{padding:10px;gap:8px}.dash-metrics>div{padding:9px 8px}.dash-metrics small{font-size:12px}.dash-metrics strong{font-size:clamp(18px,5vw,22px)}.dash-next{padding:7px 9px}.memo{width:37%;min-height:88px}.m1{left:3%;top:13%}.m2{left:35%;top:7%}.m3{right:2%;top:28%}.m4{left:8%;top:35%}.m5{right:3%;top:49%}.m6{left:4%;top:58%}.m7{left:31%;top:46%}.m8{right:3%;bottom:7%}.m9{left:12%;bottom:9%}.compare-actions button{padding:7px 12px;font-size:14px}.scene-label{font-size:12px;top:9px}}
+@media(max-width:350px){.compare-stage{height:520px}.dash-metrics small{font-size:11px}.dash-metrics strong{font-size:17px}.dash-body{padding:8px}.dash-top{padding:9px 10px}.memo{font-size:12px}}
+
 </style>
 <script data-goatcounter="https://bymalki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -422,11 +486,46 @@ section.band.end{background:linear-gradient(180deg,var(--navy),#16395c)}
 <section class="band" id="systems" style="background:var(--panel)">
   <div class="wrap">
     <h2>מערכות לניהול העסק</h2>
-    <p class="lead" style="margin-top:12px">אני בונה מערכות בהתאמה לעסק, כדי שתוכלו לנהל לקוחות, הזמנות, תשלומים ויומן במקום אחד. לחצו על אחת השאלות כדי לראות דוגמה.</p>
-    <div class="chips" role="group" aria-label="שאלה מהעסק" id="qs"></div>
-    <div class="ask" aria-live="polite"><div class="was"><h3>בלי מערכת</h3><div id="was"></div></div><div class="now"><h3>עם מערכת</h3><div id="now"></div></div></div>
-    <p class="mini">דוגמה להמחשה. השמות והמספרים מומצאים.</p>
-    <div class="gain"><div><b>מעקב תשלומים</b><span>רואים ברשימה מי עוד לא שילם, ושולחים לו תזכורת.</span></div><div><b>עדכון מהטלפון</b><span>מעדכנים תוך כדי היום. אפשר גם להקליט במקום לכתוב.</span></div><div><b>מעקב הכנסות והוצאות</b><span>אחרי שמורידים ספקים, עובדים והוצאות.</span></div></div>
+    <p class="lead" style="margin-top:12px">במקום פתקים של מי חייב לכם כסף, מה נכנס ומה יצא, אני בונה לכם מערכת לניהול העסק – לפי מה שאתם צריכים.</p>
+    <div class="compare" id="business-compare">
+      <div class="compare-hint">גררו ימינה ושמאלה כדי לראות את ההבדל.</div>
+      <div class="compare-stage" id="compare-stage" style="--cut:50%" dir="ltr">
+        <div class="compare-scene paper-scene" dir="rtl" aria-hidden="true">
+          <div class="paper-sheet"><b>העסק שלי</b><span>לבדוק תשלומים</span><span>להתקשר לספק</span><span>מי עוד לא שילם?</span></div>
+          <div class="memo m1"><b>כהן חייב לי</b><strong>1,800 ₪</strong><small>לבדוק אם שולם</small></div>
+          <div class="memo m2"><b>הכנסות החודש</b><strong>28,500 ₪</strong></div>
+          <div class="memo m3"><b>ספקים</b><strong>12,400 ₪</strong><small>שולם?</small></div>
+          <div class="memo m4"><b>לוי</b><strong>1,500 ₪</strong><small>עדיין לא שילם</small></div>
+          <div class="memo m5"><b>הוצאות נוספות</b><strong>4,800 ₪</strong></div>
+          <div class="memo m6"><b>פרידמן</b><strong>900 ₪</strong><small>לתזכר</small></div>
+          <div class="memo m7"><b>הזמנה לוי</b><small>לבדוק מתי מוכנה</small></div>
+          <div class="memo m8"><b>מחר 09:00</b><small>משפחת כהן</small></div>
+          <div class="memo m9"><b>כמה נשאר?</b><small>לחשב בסוף החודש!</small></div>
+          <span class="scene-label label-mess">בלי מערכת</span>
+        </div>
+        <div class="compare-scene app-scene" dir="rtl" aria-hidden="true">
+          <div class="dashboard">
+            <div class="dash-top"><span class="dash-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><b>העסק שלי</b><small>סיכום החודש</small></div><span class="dash-menu">☰</span></div>
+            <div class="dash-body">
+              <div class="dash-metrics">
+                <div><small>נכנס החודש</small><strong class="positive" dir="ltr">₪28,500</strong></div>
+                <div><small>יצא החודש</small><strong dir="ltr">₪17,200</strong></div>
+                <div class="dash-balance"><small>יתרה החודש</small><strong dir="ltr">₪11,300</strong></div>
+                <div class="dash-unpaid"><small>לקוחות שטרם שילמו</small><strong dir="ltr">₪4,200</strong></div>
+              </div>
+              <div class="dash-list"><h3>תשלומים פתוחים</h3><div class="dash-line"><span><i>כ</i>כהן</span><b>1,800 ₪</b></div><div class="dash-line"><span><i>ל</i>לוי</span><b>1,500 ₪</b></div><div class="dash-line"><span><i>פ</i>פרידמן</span><b>900 ₪</b></div></div>
+              <div class="dash-next"><span>הזמנה של לוי</span><b>✓ מוכנה</b></div>
+              <div class="dash-next dash-tomorrow"><span>מחר 09:00</span><b>משפחת כהן</b></div>
+            </div>
+          </div>
+          <span class="scene-label label-order">עם מערכת</span>
+        </div>
+        <div class="compare-line" aria-hidden="true"><span>↔</span></div>
+        <input class="compare-slider" id="compare-slider" type="range" min="0" max="100" step="1" value="50" dir="ltr" aria-label="השוואה בין פתקים למערכת דיגיטלית" aria-describedby="compare-description" aria-valuetext="שני הצדדים מוצגים">
+      </div>
+      <div class="compare-actions"><button type="button" data-cut="0">בלי מערכת</button><button type="button" data-cut="50">השוואה</button><button type="button" data-cut="100">עם מערכת</button></div>
+      <p id="compare-description" class="mini">דוגמה להמחשה בלבד. אפשר לראות את אותם הנתונים בפתקים או במערכת אחת מסודרת.</p>
+    </div>
     <a class="btn wa" data-msg="היי מלכי, אני רוצה מערכת שתעשה לי סדר בעסק" href="#"><svg><use href="#wa"/></svg>אני רוצה סדר בעסק</a>
   </div>
 </section>
@@ -434,7 +533,7 @@ section.band.end{background:linear-gradient(180deg,var(--navy),#16395c)}
 <section class="band" id="fonts">
   <div class="wrap">
     <h2>מאגר הפונטים שלי</h2>
-    <p class="lead" style="margin-top:12px">בניתי אתר עם מאות פונטים בעברית. אפשר להקליד מילה ולראות איך היא נראית בפונטים שונים.</p>
+    <p class="lead" style="margin-top:12px">במקום לחפש שעות פונטים חינמיים בעברית, אספתי לכם מאות מהם במקום אחד. כותבים את הטקסט ורואים איך הוא נראה בפונטים שונים.</p>
     <label class="try" for="fin">כתבו את שם העסק שלכם</label>
     <input id="fin" maxlength="18" value="השם שלכם" autocomplete="off">
     <div class="fwall" id="fwall"></div>
@@ -583,18 +682,10 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbx')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
 
-/* מערכות: שאלה אחת, שתי תשובות */
-{const Q=[
- ['מי עוד לא שילם לי?',['רגע, זה במחברת הכחולה','נדמה לי שכהן העביר בביט. או שזה היה לוי?','לחפש בוואטסאפ: "העברתי"'],'3 לקוחות, 4,200 ₪',[['כהן','1,800 ₪'],['לוי','1,500 ₪'],['פרידמן','900 ₪']]],
- ['כמה הרווחתי החודש?',['נכנס הרבה. אז איפה הכסף?','קבלות בתא הכפפות','נשב על זה בסוף החודש'],'נשארו 11,300 ₪',[['נכנס','28,500 ₪'],['ספקים','12,400 ₪'],['עובדים והוצאות','4,800 ₪']]],
- ['מה יש לי מחר?',['כתבתי את זה על פתק. איפה הפתק?','הלקוחה מרמה ג\' אמרה 9 או 10?','להתקשר לכולם הערב'],'3 עבודות מחר',[['09:00','משפחת כהן'],['11:30','משפחת לוי'],['15:00','מדידה, פרידמן']]],
- ['מה עם ההזמנה שלי?',['שאלה טובה. אני בודק וחוזר אליך','להתקשר לספק. שוב','הלקוח מתקשר פעם שלישית'],'מוכנה, מגיעה ביום שלישי',[['הוזמן מהספק','✓'],['הגיע למחסן','✓'],['נקבע מועד','יום ג\', 10:00']]]
- ],q=document.getElementById('qs');
- const pick=i=>{const [,a,h,l]=Q[i];document.getElementById('was').innerHTML=a.map(x=>`<p>${x}</p>`).join('');
-  document.getElementById('now').innerHTML=`<strong>${h}</strong><ul>${l.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul>`;
-  q.querySelectorAll('.chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i))};
- q.innerHTML=Q.map((x,i)=>`<button class="chip" data-i="${i}">${x[0]}</button>`).join('');
- q.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(+c.dataset.i)});pick(0)}
+/* מערכות: גרירה בין תצוגת הפתקים לתצוגת האפליקציה */
+{const slider=document.getElementById('compare-slider'),stage=document.getElementById('compare-stage'),buttons=[...document.querySelectorAll('#business-compare [data-cut]')];
+ const sync=()=>{const x=Number(slider.value);stage.style.setProperty('--cut',x+'%');slider.setAttribute('aria-valuetext',x===0?'בלי מערכת':x===100?'עם מערכת':x+' אחוזים – תצוגת המערכת');buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.cut)===x?'true':'false'))};
+ slider.addEventListener('input',sync);buttons.forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.cut;sync()}));sync()}
 /* פונטים: השם של הגולש בשמונה פונטים */
 {const F=[['Karantina',700,1.35],['Gveret Levin',400,1],['Frank Ruhl Libre',900,1],['Rubik Bubbles',400,.95],['Suez One',400,1],['Amatic SC',700,1.3],['Rubik Maze',400,.95],['Secular One',400,1]],
  w=document.getElementById('fwall'),f=document.getElementById('fin');
@@ -685,8 +776,6 @@ dispatchEvent(new Event('vids'))}
  for(let k=0;k<26;k++)ink+=`<circle fill="${P[Math.floor(rnd()*10)]}" cx="${((k%2?1:-1)*(400+rnd()*190)).toFixed()}" cy="${((rnd()-.5)*200).toFixed()}" r="${(1.5+rnd()*6).toFixed(1)}"/>`;
  screen('grid',{cls:'paint',dir:1,ink:`<svg class="ink" viewBox="-600 -300 1200 600" preserveAspectRatio="none" aria-hidden="true"><g transform="rotate(-24)">${ink}</g></svg>`});
  screen('ygrid',{cls:'gold-dev',dir:-1,names:true});
- const q=document.getElementById('qs'),ask=q&&q.parentElement.querySelector('.ask');
- if(ask){const d=document.createElement('div');d.className='sysd';d.innerHTML=`<div class="dev">${dots}</div>`;q.before(d);d.firstChild.append(q,ask)}
 }
 </script>
 <script>
